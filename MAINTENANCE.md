@@ -52,12 +52,14 @@ Nothing here edits the README or merges on its own. The automation detects; a hu
 | Workflow                      | When                                   | What it does                                                                                                    |
 | ----------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `lint.yml` (awesome-lint job) | Every push, every pull request, weekly | Fails if prettier or `awesome-lint` reports an error                                                            |
-| `lint.yml` (links job)        | Mondays, or on demand                  | Checks every README link and opens or updates one issue listing dead links                                      |
+| `lint.yml` (links job)        | Mondays, or on demand                  | Checks links in the README and tutorials and opens or updates one issue listing dead links                       |
 | `watch-sources.yml`           | Mondays and Thursdays, or on demand    | Runs `scripts/watch-sources.mjs` and opens or updates one issue listing upstream changes since the last refresh |
 
 The watcher tracks names and headings only: release-notes feature headings with their status section, AI in AEM doc pages, adobe/skills plugins and AEM skills, Adobe AI Registry MCP servers, LLM Apps doc pages, and npm major versions. It does not read news.adobe.com, aem.live, or the Adobe Developer Blog, so those still need a manual look each cycle.
 
 A status move such as Limited Availability to GA shows up as one "Removed" and one "Added" line for the same feature. Confirm it on the live page before editing; search engines and page summarizers lag these changes.
+
+If a source cannot be read, the watcher run fails. It still posts any differences it found and names the unreadable sources in the report.
 
 ## awesome-lint Rules (learned the hard way)
 

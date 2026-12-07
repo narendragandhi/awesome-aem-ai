@@ -252,6 +252,6 @@ executionTimeout = 600
 ## Resources
 
 - [ACM GitHub](https://github.com/wttech/acm) - Main project
-- [ACM MCP Server README](../acm/mcp.server/README.md) - Technical details
+- [ACM MCP Server README](https://github.com/narendragandhi/acm/blob/main/mcp.server/README.md) - Technical details
 - [MCP Protocol Documentation](https://modelcontextprotocol.io/)
 - [AdaptTo 2025 Talk](https://adapt.to/2025/schedule/cant-we-just-automate-this-permissions-and-content-updates-as-a-code-with-acm-tool)

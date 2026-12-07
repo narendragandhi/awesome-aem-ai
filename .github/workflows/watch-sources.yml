@@ -23,7 +23,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/watch-sources.mjs
       - name: Open or update the refresh issue
-        if: steps.watch.outputs.changed == 'true'
+        if: ${{ !cancelled() && steps.watch.outputs.changed == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

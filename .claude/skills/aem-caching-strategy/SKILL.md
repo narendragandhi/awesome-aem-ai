@@ -9,11 +9,11 @@ description: Dispatcher/CDN caching decisions, invalidation, SDI, and permission
 ```
 Browser        Short TTL (minutes)   Controlled by headers
 CDN             Medium TTL (hours)    Fastly/Akamai config
-Dispatcher      Until invalidation    Stat-file based, not TTL
+Dispatcher      Configurable          Stat-file invalidation and optional TTL
 AEM Publisher   In-memory             Sling Models, queries
 ```
 
-Dispatcher caches forever until explicitly invalidated — treat it differently from every other layer in this stack.
+Dispatcher can invalidate cached files when content changes and expire them according to HTTP response headers when `/enableTTL "1"` is configured.
 
 ## Decision: What to Cache Where
 
@@ -39,12 +39,15 @@ Is it an API response?
 
 ## Dispatcher Invalidation
 
-Dispatcher uses **stat-file invalidation**, not TTL: on publish, the replication agent touches a `.stat` file, and every cached file older than it is treated as stale on next request.
+For **stat-file invalidation**, a Dispatcher flush updates the applicable `.stat` files. Dispatcher checks their timestamps for resources covered by the invalidation rules. `/statfileslevel` sets the depth of the affected cache subtree.
+
+For **time-based expiration**, `/enableTTL "1"` lets Dispatcher derive an expiry from the backend's `Cache-Control: max-age` or `Expires` header. Dispatcher 4.3.5 and later checks expiration first and then applies the standard invalidation rules when a cached file has yet to expire. Cache the relevant response headers using `/cache/headers` if downstream caches also need them.
 
 ```apache
 /cache {
     /docroot "/var/cache/dispatcher"
     /statfileslevel "2"   # 0 = whole cache, 1 = per site, 2 = per site/lang
+    /enableTTL "1"
 }
 ```
 
@@ -130,7 +133,7 @@ Dispatcher sends a `HEAD` to your `/bin/permissioncheck` servlet (a `SlingSafeMe
 ## Anti-Patterns
 
 - `statfileslevel "0"` — every publish invalidates the entire cache
-- No CDN purge integration on publish — CDN serves stale content indefinitely
+- Relying on CDN expiry alone when a publish must appear before the configured TTL elapses
 - `allowAuthorized "1"` without narrow path scoping — permission-checked pages leak across users
 - Adding a CUG to a page that was already publicly cached, without flushing it
 

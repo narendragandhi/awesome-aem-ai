@@ -7,7 +7,7 @@ The AEM AI landscape moves fast — agents, MCP servers, and skills ship monthly
 ## Contents
 
 - [Start Here](#start-here)
-- [What's New (November 2026)](#whats-new-november-2026)
+- [What's New (December 2026)](#whats-new-december-2026)
 - [Official Resources](#official-resources)
 - [Architecture](#architecture)
 - [MCP Servers](#mcp-servers)
@@ -28,18 +28,29 @@ The AEM AI landscape moves fast — agents, MCP servers, and skills ship monthly
 
 ## Start Here
 
-Things this list has that you won't find in the official docs:
+### Choose your path
 
-| Resource                                            | What you get                                                                                                        |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| [Hands-on Labs](#hands-on-labs)                     | Four step-by-step labs: AEM MCP Server, Experience Production Agent, Claude Code Skills, ACM MCP                    |
-| [AEM Core Skills](#aem-core-skills-this-repository) | Seven AEM backend skills (HTL, Sling Models, OSGi, clientlibs, testing, EDS blocks, caching strategy) ready to copy |
-| [Community MCP Servers](#community-mcp-servers)     | The tools Adobe doesn't list: community servers for Sites, EDS, and Groovy script execution                         |
-| [Architecture Audit](#the-objective)                | A real-world Dispatcher security audit showing what grounded AI catches that chatbots miss                          |
+Verification as of December 7, 2026.
 
-## What's New (November 2026)
+| If you're working on…                      | Start with                                                                                                                      | Access you need                                                                  | What was verified                                                   |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| **Authoring in AEM Cloud Service**         | [Update one test page in Coworker](tutorials/lab-2-experience-production-agent.md#step-2-update-one-sites-page)                 | A non-production author with Coworker enabled and permission to edit a test page | Checked against Adobe's instructions. Tenant run pending.           |
+| **Developing against a local AEM SDK**     | [Read an AEM page through the community MCP server](tutorials/lab-1-aem-mcp-server.md#path-b-community-mcp-for-a-local-aem-sdk) | Local AEM SDK author, Node.js 22+, and Claude Code                               | Read the WKND sample page through MCP and matched its title to AEM. |
+| **Building Edge Delivery Services blocks** | [Install the bundled EDS block skill](tutorials/lab-3-claude-code-skills.md#option-b-copy-skills-to-your-project)               | An EDS project checkout and Claude Code                                          | Installed and validated the skill in a fresh project.               |
 
-The current feature release is [2026.10.0](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/release-notes-current) (October 29, 2026); 2026.11.0 is planned for November 19, 2026.
+To connect directly from Claude to your Cloud Service tenant, use the [Adobe-hosted MCP walkthrough](tutorials/lab-1-aem-mcp-server.md#path-a-adobe-hosted-aem-mcp). It requires an Adobe ID with AEM read access and permission to add a custom connector in Claude. The setup was checked against Adobe's instructions on December 7, 2026. A tenant run is pending.
+
+See all [hands-on labs](#hands-on-labs) or browse the [bundled Claude Code skills](#aem-core-skills-this-repository).
+
+## What's New (December 2026)
+
+As of December 7, the current feature release is [2026.11.0](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/release-notes-current), released November 19, 2026. Adobe plans 2026.12.0 for December 10.
+
+- Brand Aware Metadata is generally available in AEM Assets. Teams can use their own prompts to generate metadata when assets are uploaded or reprocessed.
+- AEM Assets adds Content Advisor inside the Figma connector and Content Automation by Firefly Services. Background removal through Coworker is in beta, and AI-powered digital rights management is in Limited Availability.
+- AEM Forms authors can create and refine Interactive Communications in CX Enterprise Coworker, including creating from a brief or template and editing documents in the Interactive Communication Editor.
+
+### October and November highlights
 
 - Adobe LLM Apps left beta. Adobe's documentation now states it is available to all AEM Sites Cloud Service customers, and the beta onboarding pages are gone. It lets a brand ship actions and interactive widgets inside ChatGPT and Claude - see the Adobe LLM Apps section below.
 - CX Enterprise Coworker, where AEM's agentic capabilities run, moved into third-party AI platforms on November 4: ChatGPT (as a plugin), Claude, Databricks Genie, Gemini for business, IBM watsonx Orchestrate, and Microsoft Copilot, with Amazon Quick and Snowflake expected soon. Adobe also launched pre-built MCP connectors for Coworker (announcement linked under Official Resources below).
@@ -50,7 +61,7 @@ The current feature release is [2026.10.0](https://experienceleague.adobe.com/en
 - Content Hub AI Search, Smart Collections, and AI-generated video captions for Dynamic Media with OpenAPI moved from Limited Availability to GA in 2026.10.0.
 - The [Cloud Migration Agent Skill](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/migration-journey/cloud-migration-skill/overview-cloud-migration-skill) added InputStream triage, plus two beta features: Oak index conversion and migration validation against a local SDK.
 - adobe/skills grew: new `aem-eds-personalization` and `aem-forms-edge-delivery-services` plugins, two new EDS skills (`aem-block-library`, `aem-layout-view`), and three more content-ops skills (see Claude Code Skills below).
-- Still in beta: the Content Supply Chain Agent, CX Coworker developer troubleshooting for CDN and replication, Dynamic Media Auto Translate, Brand Aware Metadata, and the Content Advisor browser extension.
+- The October rollout included beta programs for the Content Supply Chain Agent, CX Coworker developer troubleshooting for CDN and replication, Dynamic Media Auto Translate, and the Content Advisor browser extension.
 
 ---
 
@@ -122,7 +133,7 @@ The [Agent Orchestrator](https://experienceleague.adobe.com/en/docs/experience-c
 | **Conversational Interface** | Natural language interaction via AI Assistant        |
 | **Reasoning Engine**         | Interprets goals, creates plans, adjusts dynamically |
 | **Knowledge Base**           | Secure access to documentation, metadata, analytics  |
-| **LLM Service**              | Azure OpenAI or Meta Llama models                    |
+| **LLM Service**              | Azure OpenAI or Meta LLaMA models                    |
 
 ### Built-in Functional Agents
 
@@ -265,11 +276,12 @@ See the Local Development with AI Tools guide linked under Official Resources ab
 
 ### Community MCP Servers
 
-| Name               | Description                                                                    | Links                                                                                                               |
-| ------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| **aem-mcp-server** | Full-featured MCP server for AEM - 35+ methods for content, components, assets | [npm](https://www.npmjs.com/package/aem-mcp-server) / [GitHub](https://github.com/indrasishbanerjee/aem-mcp-server) |
-| **aem-sites-mcp**  | Sites-specific MCP server for local AEM instance management                    | [GitHub](https://github.com/pradeep-moolemane/aem-mcp)                                                              |
-| **acm-mcp-server** | MCP server for AEM Content Manager (ACM) - execute Groovy scripts via AI       | [GitHub](https://github.com/narendragandhi/acm/tree/main/mcp.server)                                                |
+| Name                   | Description                                                                                  | Links                                                                                                          |
+| ---------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **aem-mcp-server**     | Community MCP for content, components, assets, and workflows, with stdio and HTTP transports | [npm](https://www.npmjs.com/package/aem-mcp-server) / [GitHub](https://github.com/easingthemes/aem-mcp-server) |
+| **AEM 6.5 MCP Server** | Pre-production MCP implementation for AEM 6.5                                                | [GitHub](https://github.com/indrasishbanerjee/aem-mcp-server)                                                  |
+| **aem-sites-mcp**      | Sites-specific MCP server for local AEM instance management                                  | [GitHub](https://github.com/pradeep-moolemane/aem-mcp)                                                         |
+| **acm-mcp-server**     | MCP server for AEM Content Manager (ACM) - execute Groovy scripts via AI                     | [GitHub](https://github.com/narendragandhi/acm/tree/main/mcp.server)                                           |
 
 ### Edge Delivery Services MCP Servers
 
@@ -315,7 +327,7 @@ Since early September 2026, AEM's agentic capabilities are generally available i
 
 As of November 4, 2026, Coworker is also available inside third-party AI platforms - ChatGPT (as a plugin), Claude, Databricks Genie, Gemini for business, IBM watsonx Orchestrate, and Microsoft Copilot - with Amazon Quick and Snowflake expected soon (see Announcements above).
 
-Rollout caveat from the release notes: once enabled, only the Coworker immersive experience is available - the in-product right-rail panel inside AEM comes later.
+The [AEM access guide](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/overview#access-coworker-from-aem) shows the in-product panel and the entry points from the experience.adobe.com homepage.
 
 | Resource                                                                                                                                        | What it covers                                                                      |
 | ----------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
@@ -337,24 +349,24 @@ Umbrella agent for operational automation. [Overview](https://experienceleague.a
 
 ##### Experience Production Agent
 
-Automates high-effort, high-volume content tasks. [Overview](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agents/brand-experience/experience-production/overview)
+Automates content tasks across Sites and Forms. [Experience Production use cases](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/brand-experience/experience-production/use-cases)
 
-| Skill                                 | Description                                                                                                        | Documentation                                                                                                                                                                         |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Content Update Job**                | Update, remove, replace content in pages, fragments, forms via natural language or Jira                            | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agents/brand-experience/experience-production/content-update)                    |
-| **Content Create Job**                | Create net-new content via natural language (Limited Availability - email `experience-production-agent@adobe.com`) | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agents/brand-experience/experience-production/content-create)                    |
-| **Figma to Visual Content Fragments** | Turn Figma designs into Visual Content Fragments                                                                   | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agents/brand-experience/experience-production/figma-to-visual-content-fragments) |
-| **Forms Creation Job**                | Build adaptive forms through natural language without development teams                                            | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agents/brand-experience/experience-production/form-creation)                     |
-| **Communication Creation Job**        | Generate personalized, data-driven correspondence (statements, policies, bills)                                    | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agents/brand-experience/experience-production/communication-creation)            |
+| Skill                                 | Description                                                                                                        | Documentation                                                                                                                                                                                         |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Content Update**                    | Update content in pages, Content Fragments, and assets from prompts or briefs                                      | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/brand-experience/experience-production/content-update)                      |
+| **Content Create Job**                | Create net-new content via natural language (Limited Availability - email `experience-production-agent@adobe.com`) | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/brand-experience/experience-production/content-create)                      |
+| **Figma to Visual Content Fragments** | Turn Figma designs into Visual Content Fragments                                                                   | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/brand-experience/experience-production/figma-to-visual-content-fragments)   |
+| **Adaptive Forms Authoring**          | Create and update Adaptive Forms through natural language                                                          | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/brand-experience/experience-production/forms-use-cases)                     |
+| **Interactive Communications**        | Create and refine statements, notices, and service records through Coworker                                        | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/brand-experience/experience-production/interactive-communication-use-cases) |
 
 **Content Update Skill Technical Details:**
 
-| Aspect            | Details                                             |
-| ----------------- | --------------------------------------------------- |
-| **Content Types** | Pages, Content Fragments, Adaptive Forms, Assets    |
-| **Operations**    | Update, remove, replace, add content elements       |
-| **Input Methods** | Natural language prompts or Jira ticket integration |
-| **Integration**   | Direct AEM author instance connectivity             |
+| Aspect            | Details                                                       |
+| ----------------- | ------------------------------------------------------------- |
+| **Content Types** | Pages, Content Fragments, Assets                              |
+| **Operations**    | Update, remove, replace, add content elements                 |
+| **Input Methods** | Natural-language prompts, briefs, and annotated visual inputs |
+| **Integration**   | Direct AEM author instance connectivity                       |
 
 ##### Experience Modernization Agent
 
@@ -482,24 +494,27 @@ gh upskill adobe/helix-website --all
 
 ### AEM Core Skills (This Repository)
 
-Pre-built AEM backend skills available in `.claude/skills/`:
+Each bundled skill has a `SKILL.md` in its own directory under `.claude/skills/`.
 
-| Skill                    | Description                                                        | File                                           |
-| ------------------------ | ------------------------------------------------------------------ | ---------------------------------------------- |
-| **aem-htl**              | HTL/Sightly templating, data binding, contexts, i18n               | [View](.claude/skills/aem-htl.md)              |
-| **aem-sling-models**     | Sling Models, injectors, delegation, exporters                     | [View](.claude/skills/aem-sling-models.md)     |
-| **aem-osgi**             | OSGi services, configs, schedulers, events                         | [View](.claude/skills/aem-osgi.md)             |
-| **aem-clientlibs**       | Client libraries, dependencies, optimization                       | [View](.claude/skills/aem-clientlibs.md)       |
-| **aem-testing**          | Unit tests, AEM Mocks, integration tests                           | [View](.claude/skills/aem-testing.md)          |
-| **eds-blocks**           | EDS block development, patterns, utilities                         | [View](.claude/skills/eds-blocks.md)           |
-| **aem-caching-strategy** | Dispatcher/CDN caching, invalidation, permission-sensitive caching | [View](.claude/skills/aem-caching-strategy.md) |
+| Skill                    | Description                                                        | File                                                 |
+| ------------------------ | ------------------------------------------------------------------ | ---------------------------------------------------- |
+| **aem-htl**              | HTL/Sightly templating, data binding, contexts, i18n               | [View](.claude/skills/aem-htl/SKILL.md)              |
+| **aem-sling-models**     | Sling Models, injectors, delegation, exporters                     | [View](.claude/skills/aem-sling-models/SKILL.md)     |
+| **aem-osgi**             | OSGi services, configs, schedulers, events                         | [View](.claude/skills/aem-osgi/SKILL.md)             |
+| **aem-clientlibs**       | Client libraries, dependencies, optimization                       | [View](.claude/skills/aem-clientlibs/SKILL.md)       |
+| **aem-testing**          | Unit tests, AEM Mocks, integration tests                           | [View](.claude/skills/aem-testing/SKILL.md)          |
+| **eds-blocks**           | EDS block development, patterns, utilities                         | [View](.claude/skills/eds-blocks/SKILL.md)           |
+| **aem-caching-strategy** | Dispatcher/CDN caching, invalidation, permission-sensitive caching | [View](.claude/skills/aem-caching-strategy/SKILL.md) |
 
 ### Installation
 
 ```bash
-# Copy this repo's skills to your AEM project
-cp -r .claude/skills/ /path/to/your/aem-project/.claude/skills/
+# Run this from your AEM project and substitute the path to your clone.
+mkdir -p .claude/skills
+cp -R /path/to/awesome-aem-ai/.claude/skills/* .claude/skills/
 ```
+
+Start Claude Code in the project root and type `/` to find the installed skills, for example `/aem-htl`.
 
 ### Skills Tools
 
@@ -572,7 +587,7 @@ Product overview - see the GenStudio product page linked under Official Resource
 | Feature                                  | Description                                                                                                                                                       | Documentation                                                                                                                             |
 | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | **AI Search**                            | Natural language asset search ("a family at the beach") without exact metadata matches; multilingual, typo-tolerant intent matching in Content Hub (GA 2026.10.0) | Release notes 2026.10.0                                                                                                                   |
-| **Brand Aware Metadata**                 | AI-generated custom metadata on upload/re-process using prompt libraries, with a prompt playground (Beta)                                                         | Release notes 2026.6.0                                                                                                                    |
+| **Brand Aware Metadata**                 | AI-generated custom metadata on upload or reprocessing using prompt libraries (GA in 2026.11.0)                                                                   | Current release notes above                                                                                                               |
 | **AI-Generated Video Captions**          | Automatic caption generation for Dynamic Media with OpenAPI videos, with multi-caption and multi-audio track support (GA 2026.10.0)                               | Release notes 2026.10.0                                                                                                                   |
 | **Assets Onboarding Agent**              | AI-guided DAM setup for new orgs - conversational planning plus auto-created folder hierarchies, tag taxonomies, and metadata forms (Beta)                        | Release notes 2026.7.0                                                                                                                    |
 | **Generate Renditions from Content Hub** | Create channel-specific asset variants (resize, crop, compress, reformat) directly from the search bar                                                            | Release notes 2026.7.0                                                                                                                    |
@@ -587,13 +602,13 @@ Product overview - see the GenStudio product page linked under Official Resource
 
 ### AEM Forms
 
-| Feature                                 | Description                                                                       | Documentation                                                                                                                             |
-| --------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| **Generative AI for Forms**             | AI-powered form generation and panel creation                                     | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/forms-overview/early-access-ea-features) |
-| **AI Assistant**                        | Product knowledge and authoring assistance                                        | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/ai-assistant/ai-assistant-in-aem)    |
-| **Content Advisor Agent**               | Intelligent search across Adaptive Forms                                          | See AI Agents above                                                                                                                       |
-| **Forms Creation Job**                  | Build adaptive forms through natural language                                     | See AI Agents above                                                                                                                       |
-| **Adaptive Form Authoring in Coworker** | Chat-driven PDF/XDP import, REST API integrations, and rule authoring (2026.10.0) | See AI Agents above                                                                                                                       |
+| Feature                                    | Description                                                                                 | Documentation                                                                                                                             |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| **Generative AI for Forms**                | AI-powered form generation and panel creation                                               | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/forms/forms-overview/early-access-ea-features) |
+| **AI Assistant**                           | Product knowledge and authoring assistance                                                  | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/ai-assistant/ai-assistant-in-aem)    |
+| **Content Advisor Agent**                  | Intelligent search across Adaptive Forms                                                    | See AI Agents above                                                                                                                       |
+| **Adaptive Form Authoring in Coworker**    | Chat-driven PDF/XDP import, REST API integrations, and rule authoring (2026.10.0)           | See AI Agents above                                                                                                                       |
+| **Interactive Communications in Coworker** | Create and refine customer communications from a brief, template, image, or PDF (2026.11.0) | See Experience Production above                                                                                                           |
 
 ### AEM Guides
 
@@ -937,12 +952,12 @@ Guidelines for successfully integrating AI into your AEM development lifecycle.
 
 Step-by-step tutorials for practical AI implementation in AEM.
 
-| Lab       | Topic                                                                         | Duration  | Description                                                              |
-| --------- | ----------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------ |
-| **Lab 1** | [AEM MCP Server](tutorials/lab-1-aem-mcp-server.md)                           | 20-30 min | Set up and configure AEM MCP Server for natural language AEM interaction |
-| **Lab 2** | [Experience Production Agent](tutorials/lab-2-experience-production-agent.md) | 25-35 min | Automate content operations using AI agents                              |
-| **Lab 3** | [Claude Code Skills](tutorials/lab-3-claude-code-skills.md)                   | 30-40 min | Enhance AEM/EDS development with AI skills                               |
-| **Lab 4** | [ACM MCP Server](tutorials/lab-4-acm-mcp-server.md)                           | 30-40 min | Set up ACM MCP for Groovy script execution via AI                        |
+| Lab       | Topic                                                                         | Duration  | Description                                                                      |
+| --------- | ----------------------------------------------------------------------------- | --------- | -------------------------------------------------------------------------------- |
+| **Lab 1** | [AEM MCP Server](tutorials/lab-1-aem-mcp-server.md)                           | 20-30 min | Connect to Adobe-hosted AEM MCP or a community server on a local SDK             |
+| **Lab 2** | [Experience Production Agent](tutorials/lab-2-experience-production-agent.md) | 25-35 min | Update Sites content and author Forms and Interactive Communications in Coworker |
+| **Lab 3** | [Claude Code Skills](tutorials/lab-3-claude-code-skills.md)                   | 30-40 min | Enhance AEM/EDS development with AI skills                                       |
+| **Lab 4** | [ACM MCP Server](tutorials/lab-4-acm-mcp-server.md)                           | 30-40 min | Set up ACM MCP for Groovy script execution via AI                                |
 
 **Quick Start:**
 
@@ -998,7 +1013,6 @@ cd awesome-aem-ai/tutorials
 | ------------------------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | **Unlocking AEM's Potential with AI** | AI integration in AEM - Agentic, GenAI, AI Assistant | [YouTube](https://www.youtube.com/watch?v=2J5doCFH4TQ)                                                                                  |
 | **AI Assistant in AEM**               | Configuration and live demo                          | [YouTube](https://experienceleague.adobe.com/en/docs/events/adobe-customer-success-webinar-recordings/2025/aem2025/ai-assistant-in-aem) |
-| **AEM + MCP Integration**             | MCP for content, components, assets management       | [GitHub](https://github.com/easingthemes/aem-mcp-server)                                                                                |
 
 ### YouTube Channels
 

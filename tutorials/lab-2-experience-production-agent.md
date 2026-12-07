@@ -1,277 +1,59 @@
-# Hands-on Lab 2: Using Experience Production Agent
+# Hands-on Lab 2: Experience Production in Coworker
 
-In this lab, you'll learn how to use the Experience Production Agent to automate high-effort, high-volume content tasks in AEM using natural language.
+Use Adobe CX Enterprise Coworker to update an AEM page, create an Adaptive Form, and create an Interactive Communication. Allow 25–35 minutes for the exercises available in your environment.
+
+**Verification, December 7, 2026.** The walkthrough was checked against Adobe's documentation. Authenticated tenant run pending.
 
 ## Prerequisites
 
-- AEM as a Cloud Service with AI Agents enabled
-- Access to the Agent Console (typically `aemcoder.adobe.io`)
-- Beta program enrollment (contact `aemagentsteam@adobe.com`)
+- Access to a non-production AEM Cloud Service author environment with CX Enterprise Coworker and the relevant Experience Production capabilities enabled.
+- A test Sites page you can edit. Record its author or publish URL and identify a short line of text to replace.
+- For the optional Forms exercises, an onboarded AEM Forms environment and permission to create content in the target folder. Creating an Interactive Communication requires membership in `forms-users`.
 
-## Estimated Time
+## Step 1: Open Coworker from AEM
 
-25-35 minutes
+1. Open your AEM author environment and sign in with your Adobe ID.
+2. Select **Ask Coworker** to open Coworker Chat.
+3. If the chat asks which environment to use, choose your test author environment. Include the full page URL or author URL in your prompt so Coworker can resolve the target.
 
----
+If Ask Coworker is missing, check the organization, access, and rollout requirements for your environment. [Access Coworker from AEM](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/overview#access-coworker-from-aem)
 
-## Step 1: Access the Agent Console
+## Step 2: Update one Sites page
 
-### Getting Started
+Replace the placeholder URL and phrases with values from your test page. Give Coworker a single target and a specific change.
 
-1. Navigate to the Agent Console: **https://aemcoder.adobe.io**
-2. Sign in with your Adobe ID
-3. Select your AEM as a Cloud Service environment
+> On <test page URL>, replace “Contact our sales team” with “Talk to our product team.” Preserve the rest of the page.
 
-### Interface Overview
+1. Review the proposed scope in Coworker and confirm that it matches the intended page and wording.
+2. Follow the review link or open the page in the editor. Review the proposed update and select **Apply changes**, or the equivalent action shown by your editor.
+3. Verify the new text and its surrounding content in the editor. Keep the exercise on the test environment.
 
-```
-┌─────────────────────────────────────────────────────────┐
-│  AEM Agent Console                                      │
-├─────────────────────────────────────────────────────────┤
-│  [Production Agent] [Modernization Agent] [Discovery]  │
-│                                                         │
-│  ┌─────────────────────────────────────────────────┐   │
-│  │  Natural Language Input                          │   │
-│  │  "Update all product pages with new pricing"    │   │
-│  └─────────────────────────────────────────────────┘   │
-│                                                         │
-│  [Execute]                                              │
-└─────────────────────────────────────────────────────────┘
-```
+After verifying a single-page edit, use Adobe’s examples to try supported Content Fragment or bulk update workflows. [Content Update documentation](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/brand-experience/experience-production/content-update)
 
----
+## Step 3: Create an Adaptive Form
 
-## Step 2: Content Update Skill
+Use Coworker Chat in an environment with AEM Forms onboarded.
 
-The Content Update skill automates content updates across pages, Content Fragments, and Adaptive Forms.
+> Create an Adaptive Form called “Contact Request Lab” in <AEM author URL> using <test Forms folder>. Add required name and email fields, an optional phone field, and a message field.
 
-### Basic Syntax
+Open the returned form link. Verify the fields and required settings in the editor, then check the validation in preview. To explore another documented starting point, attach a sample PDF or provide the path to a PDF or XDP stored in AEM Assets. [Adaptive Forms use cases](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/brand-experience/experience-production/forms-use-cases)
 
-```
-[Action] [Content Type] [Location] [Changes]
-```
+## Step 4: Create and refine an Interactive Communication
 
-### Example Commands
+Open Coworker Chat and provide a title, a target author environment, and a destination folder for the new communication.
 
-#### Update Multiple Pages
+> Create an Interactive Communication named service-record-lab, titled “Service Record Lab,” on <AEM author URL> in <test Forms folder>. Use the default template. Add a section titled “Service details” with blank fields for equipment name, technician, and inspection date.
 
-```
-"Update the contact email from info@oldcompany.com to support@newcompany.com 
-across all pages under /content/my-site/en/contact"
-```
-
-**What happens:**
-1. Agent scans `/content/my-site/en/contact` tree
-2. Finds all pages with the old email
-3. Updates each occurrence with the new email
-4. Reports summary of changes
-
-#### Update Content Fragments
-
-```
-"Add a new paragraph to the 'Product Features' Content Fragment 
-describing the new AI-powered search feature"
-```
-
-#### Update via Jira Integration
-
-```
-"Process Jira ticket PROJ-1234 and update the homepage hero 
-banner with the new campaign content"
-```
-
-### Advanced: Specify Conditions
-
-```
-"Update all blog posts published after January 2025 to add 
-the new 'AI' tag and update the meta description"
-```
-
----
-
-## Step 3: Form Creation Skill
-
-Build Adaptive Forms without developer intervention.
-
-### Creating a Simple Form
-
-```
-"Create an Adaptive Form called 'Contact Request' with:
-- Name field (text, required)
-- Email field (email, required)
-- Phone field (telephone, optional)
-- Message field (textarea, required)
-- Submit button"
-```
-
-### Creating a Complex Form with Rules
-
-```
-"Create a registration form with:
-- Personal info section (name, DOB)
-- Address section with auto-populate
-- Dynamic panel that shows/hides based on user type (Individual/Business)
-- File upload for business license if Business is selected
-- Submit to /bin/submit/registration"
-```
-
-### Generated Output
-
-The agent creates:
-- Form model (XML/JSON)
-- Layout fragments
-- Basic validation rules
-- Submit action configuration
-
----
-
-## Step 4: Communications Creation (Alpha)
-
-Generate personalized, data-driven correspondence.
-
-### Creating a Letter
-
-```
-"Create a personalized welcome letter for new insurance customers 
-that includes:
-- Customer name and address
-- Policy number (auto-generated)
-- Coverage summary
-- Next steps checklist
-- Use the 'welcome-letter' template"
-```
-
-### Creating Statements
-
-```
-"Generate monthly statements for all customers in segment 'Premium' 
-with:
-- Current balance
-- Recent transactions
-- Recommended products based on history
-- Loyalty points balance"
-```
-
----
-
-## Step 5: Monitoring & Governance
-
-### Viewing Agent Activity
-
-After executing commands, review the Activity Log:
-
-```
-┌────────────────────────────────────────────┐
-│ Activity Log                               │
-├────────────────────────────────────────────┤
-│ ✓ Scanned 45 pages                        │
-│ ✓ Updated 32 pages                        │
-│ ⚠ 3 pages skipped (permissions)           │
-│ Duration: 2m 34s                          │
-└────────────────────────────────────────────┘
-```
-
-### Error Handling
-
-Common errors and solutions:
-
-| Error | Cause | Solution |
-|-------|-------|----------|
-| Permission denied | User lacks write access | Request appropriate ACLs |
-| Content not found | Path doesn't exist | Verify content structure |
-| Rate limited | Too many requests | Wait and retry |
-| Validation failed | Invalid content format | Check agent output |
-
----
-
-## Step 6: Best Practices
-
-### Writing Effective Prompts
-
-✅ **Good:**
-```
-"Update the meta description for all product pages under 
-/content/site/products to: 'Discover our premium collection 
-of widgets. Free shipping on orders over $50.'"
-```
-
-❌ **Bad:**
-```
-"Update products"
-```
-
-### Guidelines
-
-1. **Be Specific**: Include exact paths, values, and scope
-2. **Use Conditions**: "All pages that have X, update Y"
-3. **Preview First**: Use --dry-run flag for complex operations
-4. **Batch Smart**: Group similar operations for efficiency
-
-### Safety Features
-
-- **Read Before Write**: Agent reads content before modifying
-- **Change Logging**: All changes are logged for audit
-- **Rollback Available**: Can revert changes if needed
-- **Human Oversight**: Requires approval for major changes
-
----
-
-## Step 7: Example Workflows
-
-### Workflow 1: Campaign Launch
-
-```bash
-# Step 1: Update hero banners
-"Update hero images on all landing pages to /content/dam/campaign/spring-2025/hero.jpg"
-
-# Step 2: Update CTAs
-"Change all 'Learn More' buttons to 'Shop Now' on /content/site/"
-
-# Step 3: Add campaign tags
-"Add tag 'spring-2025-campaign' to all pages modified today"
-```
-
-### Workflow 2: Product Catalog Update
-
-```bash
-# Step 1: Update pricing
-"Update all prices in /content/site/products to reflect 10% discount"
-
-# Step 2: Update inventory status
-"Set inventory status to 'In Stock' for items with qty > 0"
-
-# Step 3: Generate reports
-"Create a summary of all updated products"
-```
-
----
+Review the proposed content and confirm the scope before creation. Open the result in the Interactive Communication Editor. From that editor, select **CoWorker Chat** and ask it to change the label “Technician” to “Assigned technician” in the open communication. Review the updated label and preview the document. [Interactive Communications use cases](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/brand-experience/experience-production/interactive-communication-use-cases)
 
 ## Troubleshooting
 
-### Agent Not Responding
+| Symptom | Check |
+| --- | --- |
+| Coworker cannot find the content | Open the exact URL under your Adobe ID and verify the environment and path in the prompt. |
+| You can open the content but cannot apply the change | Check your authoring permissions and whether the target is editable in that workflow. |
+| Coworker proposes a broader change | Narrow the prompt to a single page, field, or section and review the revised proposal. |
 
-- Check if beta access is enabled
-- Verify AEM instance is accessible
-- Try refreshing the console
+## Next lab
 
-### Unexpected Results
-
-- Use the "Preview" option before executing
-- Review the change log after execution
-- Contact support for complex issues
-
----
-
-## Next Steps
-
-- **Lab 1**: Setting up AEM MCP Server (prerequisite)
-- **Lab 3**: Claude Code Skills for AEM Development
-- Explore [Experience Production Agent Docs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agents/production/overview)
-
----
-
-## Resources
-
-- [Content Update Skill Documentation](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agents/production/content-update)
-- [AI Agents Overview](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agents/overview)
-- [Beta Program Signup](mailto:aemagentsteam@adobe.com)
+[Lab 3: Claude Code skills for AEM development](lab-3-claude-code-skills.md)

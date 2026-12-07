@@ -47,12 +47,16 @@ gh upskill adobe/helix-website --all
 
 ### Option B: Copy Skills to Your Project
 
-If you have skills in a local repository:
+Run this from the root of your AEM or EDS project. Replace the source path with your clone of this repository.
 
 ```bash
-# Copy AEM skills to your project
-cp -r /path/to/awesome-aem-ai/.claude/skills/ /your-aem-project/.claude/skills/
+mkdir -p .claude/skills
+cp -R /path/to/awesome-aem-ai/.claude/skills/* .claude/skills/
 ```
+
+Start Claude Code in the project root and type `/` to find the installed skills. In an EDS project, invoke `/eds-blocks` to review an existing block and check the suggestions against its markup and CSS. In an AEM backend project, try `/aem-htl` on an existing HTL template.
+
+**Verification, December 7, 2026.** The copy command installed `eds-blocks` in a fresh project and Claude Code 2.1.332 passed skill validation.
 
 ---
 
@@ -67,8 +71,11 @@ cp -r /path/to/awesome-aem-ai/.claude/skills/ /your-aem-project/.claude/skills/
 | **aem-osgi** | OSGi services, configs, schedulers, events |
 | **aem-clientlibs** | Client libraries, dependencies, optimization |
 | **aem-testing** | Unit tests, AEM Mocks, integration tests |
+| **aem-caching-strategy** | Dispatcher and CDN caching |
 
 ### EDS Skills
+
+This repository includes `/eds-blocks` for block development. The official Adobe EDS skills include the following:
 
 | Skill | Purpose |
 |-------|---------|
@@ -168,17 +175,21 @@ claude
 
 ### Creating Custom Skills
 
-Create a `.claude/skills/` directory in your project:
+Create a directory for the skill from your project root.
 
 ```bash
-mkdir -p .claude/skills
+mkdir -p .claude/skills/myproject-conventions
 ```
 
 ### Skill File Format
 
-Create a skill file (e.g., `myproject-conventions.md`):
+Create `.claude/skills/myproject-conventions/SKILL.md`. Its description tells Claude when to use it.
 
 ```markdown
+---
+description: Apply this project's conventions when creating or reviewing AEM components.
+---
+
 # MyProject Conventions
 
 This skill provides project-specific conventions for AEM development.
@@ -201,9 +212,8 @@ This skill provides project-specific conventions for AEM development.
 
 ### Using Custom Skills
 
-```bash
-# Reference in your prompts
-> Using myproject-conventions, create a new component called 'news-card'
+```text
+/myproject-conventions Create a new component called news-card.
 ```
 
 ---
@@ -284,13 +294,9 @@ claude
 
 ### Skills Not Loading
 
-```bash
-# Check Claude configuration
-claude config show
+Start Claude Code at the project root and check the `/` menu. Each skill should have a `SKILL.md` inside its own directory. For example, the HTL skill lives at `.claude/skills/aem-htl/SKILL.md`.
 
-# List available skills
-claude skills list
-```
+Run `claude plugin validate .claude/skills` from the project root to check skill frontmatter.
 
 ### Skill Conflicts
 

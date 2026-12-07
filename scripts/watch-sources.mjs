@@ -196,7 +196,9 @@ const changed = sections.length > 0;
 const report = [
   changed
     ? "Upstream sources changed since the README was last refreshed. Review each item against the live page before editing, then run `node scripts/watch-sources.mjs --update` and commit the state file with the refresh."
-    : "No upstream changes since the last refresh.",
+    : errors.length
+      ? "The upstream comparison is incomplete. No changes were detected in the sources that could be read."
+      : "No upstream changes since the last refresh.",
   ...sections,
   ...(errors.length
     ? [
@@ -214,5 +216,5 @@ if (process.env.GITHUB_OUTPUT) {
     `changed=${changed}\nerrors=${errors.length > 0}\n`,
   );
 }
-// A source that cannot be read is a failure only when nothing else was found to report.
-process.exit(errors.length && !changed ? 1 : 0);
+// Preserve the report and outputs so CI can surface changes alongside failures.
+process.exitCode = errors.length ? 1 : 0;

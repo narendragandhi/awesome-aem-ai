@@ -1,221 +1,54 @@
-# Hands-on Lab 1: Setting Up AEM MCP Server
+# Hands-on Lab 1: Connect an MCP Client to AEM
 
-In this lab, you'll learn how to set up and configure the AEM MCP Server to interact with Adobe Experience Manager using natural language through Claude Code, Cursor, or other AI assistants.
+Choose the path that matches your environment. Both exercises verify the connection by reading content.
 
-## Prerequisites
+| Path | AEM environment | Client | Authentication |
+| --- | --- | --- | --- |
+| A. Adobe-hosted AEM MCP | AEM as a Cloud Service | Claude web | Adobe ID via OAuth |
+| B. Community AEM MCP | Local AEM SDK author | Claude Code and Node.js 22+ | Local AEM credentials |
 
-- Node.js 18+ installed
-- An AEM as a Cloud Service instance (or local AEM SDK)
-- Claude Code, Cursor, or ChatGPT with MCP support
+## Path A: Adobe-hosted AEM MCP
 
-## Estimated Time
+**Verification, December 7, 2026.** Setup checked against Adobe's Claude connector instructions. Authenticated tenant run pending.
 
-20-30 minutes
+You need an Adobe ID with read access to an AEM Cloud Service author environment and permission to add a custom connector in Claude.
 
----
+1. In Claude web, open **Settings > Connectors > Add custom connector**.
+2. Name the connector **AEM Cloud** and enter the unified endpoint `https://mcp.adobeaemcloud.com/adobe/mcp/aem`.
+3. Select **Connect** and sign in with your Adobe ID. Review the connector's tool permissions and enable it in a new conversation.
+4. Ask Claude to list the AEM capabilities it can access. Then try the following prompt with a page you can open yourself.
 
-## Step 1: Install the MCP Server
+> Read the page at <AEM author page URL>. Return its title and path. Make no changes.
 
-### Option A: Using npm (Recommended)
+Compare the title and path to the page in AEM. If the page is missing, confirm that you signed in to the correct Adobe organization and have access to the author environment and page. Available tools depend on your organization's configuration and your AEM permissions.
 
-```bash
-# Create a new directory for your MCP setup
-mkdir aem-mcp-lab && cd aem-mcp-lab
+## Path B: Community MCP for a local AEM SDK
 
-# Initialize npm project
-npm init -y
+**Verification, December 7, 2026.** Version 1.7.3 initialized over stdio, listed `getPageProperties`, and returned the same title as the local AEM author for `/content/wknd/us/en`. This check used a direct MCP client.
 
-# Install the AEM MCP Server
-npm install aem-mcp-server
-```
+Start a local AEM SDK author instance at `http://localhost:4502` and sign in to verify that your example page exists. The commands use the default credentials of a disposable local SDK. The client stores these arguments in its configuration.
 
-### Option B: Using npx (Quick Start)
-
-```bash
-npx aem-mcp-server --help
-```
-
----
-
-## Step 2: Configure Connection to AEM
-
-Create a configuration file to connect to your AEM instance:
+Use `aem-mcp-server` from the `easingthemes/aem-mcp-server` project. Version 1.7.3 exposes the `aem-mcp` binary. The package defaults to HTTP, so specify stdio for the child process that Claude Code starts.
 
 ```bash
-# Create config directory
-mkdir -p ~/.mcp
+npx --yes --package=aem-mcp-server@1.7.3 aem-mcp --help
 
-# Create configuration file
-cat > ~/.mcp/aem-config.json << 'EOF'
-{
-  "mcpServers": {
-    "aem": {
-      "command": "npx",
-      "args": ["aem-mcp-server", "-H", "https://publish-p1234.adobeaemcloud.com", "-u", "your-username", "-p", "your-password"]
-    }
-  }
-}
+claude mcp add --transport stdio --scope local aem-sdk -- \
+  npx --yes --package=aem-mcp-server@1.7.3 aem-mcp \
+  --transport stdio -H http://localhost:4502 -u admin -p admin
 ```
 
-> **Note:** For production, use environment variables or a secrets manager. Claude Code supports reading env vars from your shell environment.
+1. Start Claude Code from the same project and open `/mcp`. Select `aem-sdk` to check its connection and look for `getPageProperties`.
+2. Try the following prompt with a page path that exists on your SDK.
 
----
+> Use the aem-sdk getPageProperties tool for /content/my-site/en/home. Return the page title and path. Make no changes.
 
-## Step 3: Connect to Claude Code
-
-Claude Code has built-in MCP support. Add the AEM MCP server:
-
-```bash
-# Add AEM MCP server to Claude Code
-claude mcp add --transport stdio aem-mcp -- npx -y aem-mcp-server -H $AEM_HOST -u $AEM_USERNAME -p $AEM_PASSWORD
-```
-
-Or use environment variables:
-
-```bash
-# Set environment variables
-export AEM_HOST="https://publish-p1234.adobeaemcloud.com"
-export AEM_USERNAME="your-username"
-export AEM_PASSWORD="your-password"
-
-# Add MCP server
-claude mcp add --transport stdio aem-mcp -- npx -y aem-mcp-server -H $AEM_HOST -u $AEM_USERNAME -p $AEM_PASSWORD
-```
-
----
-
-## Step 4: Test the Connection
-
-Start Claude Code and test the MCP server:
-
-```bash
-claude
-```
-
-### Try These Commands
-
-Once connected, try these natural language commands:
-
-```
-# List pages in the content root
-"Show me all pages under /content/my-site"
-
-# Read a specific page
-"Get the content of /content/my-site/en/home"
-
-# Search for assets
-"Find all images in /content/dam/my-brand"
-
-# Create a new page
-"Create a new page at /content/my-site/en/landing"
-```
-
----
-
-## Step 5: Available MCP Tools
-
-The AEM MCP Server provides these core tools:
-
-### Page Operations
-
-| Tool | Description |
-|------|-------------|
-| `aem_list_pages` | List pages under a path |
-| `aem_get_page` | Get page content and properties |
-| `aem_create_page` | Create a new page |
-| `aem_update_page` | Update page content |
-| `aem_delete_page` | Delete a page |
-| `aem_publish_page` | Publish a page |
-
-### Asset Operations
-
-| Tool | Description |
-|------|-------------|
-| `aem_list_assets` | List assets in a folder |
-| `aem_upload_asset` | Upload a new asset |
-| `aem_get_asset_metadata` | Get asset metadata |
-| `aem_delete_asset` | Delete an asset |
-
-### Fragment Operations
-
-| Tool | Description |
-|------|-------------|
-| `aem_list_fragments` | List Content Fragments |
-| `aem_get_fragment` | Get Fragment data |
-| `aem_create_fragment` | Create a new Fragment |
-
-### Search
-
-| Tool | Description |
-|------|-------------|
-| `aem_search` | Full-text search across content |
-| `aem_query` | Query using AEM QueryBuilder |
-
----
-
-## Step 6: Example Workflows
-
-### Workflow 1: Bulk Content Update
-
-```bash
-# Update multiple pages with new metadata
-claude "Update the SEO description for all pages under /content/my-site/en/products"
-```
-
-### Workflow 2: Asset Migration
-
-```bash
-# Upload assets from local folder
-claude "Upload all images from ./assets/product-images to /content/dam/products"
-```
-
-### Workflow 3: Content Audit
-
-```bash
-# Find all pages missing required metadata
-claude "Find pages under /content/my-site that are missing the SEO title property"
-```
-
----
-
-## Troubleshooting
-
-### Connection Issues
-
-```bash
-# Check if AEM is accessible
-curl -u $AEM_USERNAME:$AEM_PASSWORD $AEM_HOST/bin/security/login.json
-
-# Verify MCP server starts
-npx aem-mcp-server --debug
-```
-
-### Authentication Errors
-
-- Ensure your AEM user has appropriate ACLs
-- Check if IMS token or OAuth is required
-- Verify the AEM host URL is correct
-
-### Timeout Issues
-
-For large content operations, increase timeout:
-
-```bash
-AEM_TIMEOUT=60000 npx aem-mcp-server
-```
-
----
-
-## Next Steps
-
-- **Lab 2**: Using Experience Production Agent for automated content tasks
-- **Lab 3**: Setting up Claude Code Skills for AEM Development
-- Explore the [aem-mcp-server GitHub](https://github.com/indrasishbanerjee/aem-mcp-server) for advanced usage
-
----
+Compare the response to the local author. If the server fails to start, rerun the help command and check that Claude Code can find `npx`. If the server connects but the read fails, check the local author URL, credentials, and page path.
 
 ## Resources
 
-- [AEM MCP Server npm](https://www.npmjs.com/package/aem-mcp-server)
-- [AEM MCP Server GitHub](https://github.com/indrasishbanerjee/aem-mcp-server)
-- [Using MCP with AEM](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/using-mcp-with-aem-as-a-cloud-service)
+- [Adobe AEM MCP documentation](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/mcp-support/using-mcp-with-aem-as-a-cloud-service)
+- [Adobe's Claude connector setup](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/mcp-support/chat-applications/setup-claude)
+- [Community server source and CLI reference](https://github.com/easingthemes/aem-mcp-server)
+- [Claude Code MCP setup](https://code.claude.com/docs/en/mcp)
+- [Lab 2: Experience Production in Coworker](lab-2-experience-production-agent.md)

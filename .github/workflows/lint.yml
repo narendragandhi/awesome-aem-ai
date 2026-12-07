@@ -43,7 +43,7 @@ jobs:
             --accept '200..=299,429'
             --exclude 'npmjs\.com' --exclude 'business\.adobe\.com' --exclude 'experience\.adobe\.com'
             --exclude 'linkedin\.com' --exclude 'marketplace\.visualstudio\.com'
-            README.md
+            README.md 'tutorials/*.md'
           output: lychee-report.md
           fail: false
       - name: Open or update the dead-link issue
