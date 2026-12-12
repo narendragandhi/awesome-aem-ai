@@ -546,7 +546,7 @@ Start Claude Code in the project root and type `/` to find the installed skills,
 
 | Plugin      | Description                         | Marketplace                                               |
 | ----------- | ----------------------------------- | --------------------------------------------------------- |
-| **AEM IDE** | Comprehensive AEM development tools | [Link](https://plugins.jetbrains.com/plugin/9863-aem-ide) |
+| **AEM IDE** | Comprehensive AEM development tools | [Link](https://plugins.jetbrains.com/plugin/9269-aem-ide) |
 
 ---
 
