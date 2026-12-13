@@ -78,7 +78,7 @@ Adobe released [AEM as a Cloud Service 2026.12.0](https://experienceleague.adobe
 
 - [AI in AEM Overview](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/overview) - All AI capabilities in AEM.
 - [Using MCP with AEM as a Cloud Service](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/mcp-support/using-mcp-with-aem-as-a-cloud-service) - Official MCP integration guide.
-- [Local Development with AI Tools](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/local-development-with-ai-tools) - Official guide for local AI-enhanced development.
+- [Local Development with AI Tools](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/local-development-with-ai/local-development-with-ai-tools) - Official guide for local AI-enhanced development.
 - [AI-Assisted Development](https://experienceleague.adobe.com/en/docs/experience-manager-learn/cloud-service/ai/ai-assisted-development/overview) - Learn tutorials for agent skills, AGENTS.md, and MCP setup.
 - [Adobe AI Registry](https://github.com/AdobeDocs/ai-registry-docs) - Adobe's official MCP server registry (hosted at ai.adobe.io, mirrored daily to this repo) - the authoritative, auto-synced list of official MCP servers with capability and setup docs.
 - [Agents in AEM (Learn)](https://experienceleague.adobe.com/en/docs/experience-manager-learn/cloud-service/ai/agents/agents-in-aem) - Hands-on tutorial for AEM agents.
@@ -318,7 +318,7 @@ Adobe's own end-to-end walkthroughs for the AEM MCP Server on Experience League.
 
 ### Official Adobe Agents
 
-Adobe's AEM agents are organized into three top-level agents. [Overview](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agents/overview)
+Adobe groups AEM capabilities in CX Enterprise Coworker into three areas. [Overview](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/overview)
 
 | Agent                      | Purpose                                                                                                     | Status |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------- | ------ |
@@ -342,17 +342,17 @@ The [AEM access guide](https://experienceleague.adobe.com/en/docs/experience-man
 | [Agentic AI in CX Enterprise Applications](https://experienceleague.adobe.com/en/docs/cx-enterprise-ai/experience-cloud-ai/overview/agentic-ai) | How agentic AI is structured across Experience Cloud                                |
 | [Coworker Chat Use Cases](https://experienceleague.adobe.com/en/docs/cx-enterprise-ai/experience-cloud-ai/coworker/chat/use-cases/overview)     | Worked examples of driving CX workflows from chat                                   |
 
-Adobe now also documents the AEM side under **Agentic Capabilities**, grouped differently from the per-agent pages below. Both doc trees are live:
+Use the following groups to find a workflow in Adobe’s **Agentic Capabilities** documentation.
 
-| Group                | Sub-capabilities                                                                                                                                                                                                                                                                                                                       |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Brand Experience** | Experience Production (Content Create, Content Update, Figma to Visual Content Fragments), Development, Onboarding                                                                                                                                                                                                                     |
-| **Content Advisor**  | [Discovery](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agents/content-advisor/discovery), [Content Optimization](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/content-advisor/content-optimization/use-cases) |
-| **Brand Governance** | Brand governance plus permissions management                                                                                                                                                                                                                                                                                           |
+| Group                | Sub-capabilities                                                                                                                                                                                                                                                                                                                                               |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Brand Experience** | Experience Production (Content Create, Content Update, Figma to Visual Content Fragments, Forms), Development, Modernization, Onboarding                                                                                                                                                                                                                       |
+| **Content Advisor**  | [Discovery](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/content-advisor/discovery/use-cases), [Content Optimization](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/content-advisor/content-optimization/use-cases) |
+| **Brand Governance** | Brand governance plus permissions management                                                                                                                                                                                                                                                                                                                   |
 
 #### Brand Experience Agent
 
-Umbrella agent for operational automation. [Overview](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agents/brand-experience/overview)
+Umbrella agent for operational automation. [Overview](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/brand-experience/overview)
 
 ##### Experience Production Agent
 
@@ -377,7 +377,7 @@ Automates content tasks across Sites and Forms. [Experience Production use cases
 
 ##### Experience Modernization Agent
 
-AI-powered website migration to Edge Delivery Services. [Overview](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agents/brand-experience/modernization/overview)
+AI-powered website migration to Edge Delivery Services. [Overview](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/brand-experience/modernization/overview)
 
 | Skill                 | Description                                                             |
 | --------------------- | ----------------------------------------------------------------------- |
@@ -389,7 +389,7 @@ AI-powered website migration to Edge Delivery Services. [Overview](https://exper
 
 ##### Experience Development Agent
 
-AI-assisted troubleshooting and build automation for AEM Cloud Service. [Overview](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agents/brand-experience/development)
+AI-assisted troubleshooting and build automation for AEM Cloud Service. See the [October highlights](#october-highlights) for Adobe’s development use cases.
 
 | Capability                       | Description                                                                         |
 | -------------------------------- | ----------------------------------------------------------------------------------- |
@@ -401,7 +401,7 @@ AI-assisted troubleshooting and build automation for AEM Cloud Service. [Overvie
 
 #### Content Advisor Agent
 
-Discover, refine, and adapt assets through natural language. [Overview](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agents/content-advisor/overview)
+Discover, refine, and adapt assets through natural language.
 
 | Capability                     | Description                                                                          |
 | ------------------------------ | ------------------------------------------------------------------------------------ |
@@ -413,7 +413,7 @@ Discover, refine, and adapt assets through natural language. [Overview](https://
 
 #### Governance Agent
 
-Brand integrity and compliance enforcement. [Overview](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agents/governance/overview)
+Brand integrity and compliance enforcement. [Overview](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/brand-governance/overview)
 
 | Capability                   | Description                                                                                                     |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------- |
@@ -428,7 +428,7 @@ Brand integrity and compliance enforcement. [Overview](https://experienceleague.
 
 #### Other Agentic Capabilities
 
-Capabilities that do not sit under the three top-level agents:
+Availability varies by capability and release.
 
 | Capability                              | Description                                                                                                                                                                                  | Status |
 | --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
@@ -478,14 +478,16 @@ AEM 6.5 LTS skills (`aem-6-5-lts`): `aem-6-5-lts-dispatcher`, `aem-workflow`, `a
 
 EDS content operations (`aem-eds-content-ops`) adds 16 content and SEO skills: `accessibility-fix`, `bulk-metadata`, `content-audit`, `content-diff`, `cwv-optimizer`, `geo-rewrite`, `heading-optimizer`, `image-seo`, `internal-linking`, `link-rot-scanner`, `optel-interpreter`, `performance-budget`, `product-page-seo`, `query-index-optimizer`, `sitemap-audit`, `structured-data`.
 
-Added in November 2026:
+Recent Adobe plugin skills (November and December 2026)
 
-| Plugin                             | Skill                         | Description                                                                                                                            |
-| ---------------------------------- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `aem-eds-personalization`          | **`personalize`**             | Section-based personalization for EDS pages - rules, a decision API, an A/B split, or Adobe Target choose the fragment a section shows |
-| `aem-forms-edge-delivery-services` | **`create-custom-component`** | Build custom components for AEM Forms on Edge Delivery Services with the Form block                                                    |
-| `aem-edge-delivery-services`       | **`aem-block-library`**       | Add a new or changed block to the block library authors insert from                                                                    |
-| `aem-edge-delivery-services`       | **`aem-layout-view`**         | Keep block and site code editable in the layout view WYSIWYG editor                                                                    |
+| Plugin                             | Skill                                                                                                                         | Description                                                                                                                            |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `aem-edge-delivery-services`       | [`catalog-site`](https://github.com/adobe/skills/blob/main/plugins/aem/edge-delivery-services/skills/catalog-site/SKILL.md)   | Build a searchable catalog from a list or spreadsheet, with item pages, filters and featured items                                     |
+| `aem-forms-edge-delivery-services` | [`style-form`](https://github.com/adobe/skills/blob/main/plugins/aem/forms/edge-delivery-services/skills/style-form/SKILL.md) | Style Form block fields with CSS and package themes that authors can select per form                                                   |
+| `aem-eds-personalization`          | **`personalize`**                                                                                                             | Section-based personalization for EDS pages - rules, a decision API, an A/B split, or Adobe Target choose the fragment a section shows |
+| `aem-forms-edge-delivery-services` | **`create-custom-component`**                                                                                                 | Build custom components for AEM Forms on Edge Delivery Services with the Form block                                                    |
+| `aem-edge-delivery-services`       | **`aem-block-library`**                                                                                                       | Add a new or changed block to the block library authors insert from                                                                    |
+| `aem-edge-delivery-services`       | **`aem-layout-view`**                                                                                                         | Keep block and site code editable in the layout view WYSIWYG editor                                                                    |
 
 ### Official Adobe EDS Skills
 
@@ -815,9 +817,9 @@ Essential files for grounding AI agents (Claude, Cursor, Copilot) in AEM Cloud S
 | **`.aem-skills-config.yaml`** | Metadata Storage | Config file for project-specific metadata (Java package, group ID) to ensure AI-generated code follows local conventions. |
 | **`llms.txt`**                | AI Documentation | AEM documentation formatted for AI consumption (linked under Edge Delivery Services AI above).                            |
 
-### AEM Code Assessment IDE Agent
+### AEM Code Assessment Skill
 
-For AI-assisted IDEs (Cursor, Claude Code, Visual Studio, IntelliJ): detects and auto-fixes deprecated API usage, outdated Sling Model dependency injection, outdated Maven dependencies, missing HTTP call timeouts, and unbounded queries/schedulers/listeners (2026.7.0). As of 2026.9.0 it also performs AEM query optimization, flagging JCR/Oak index misconfiguration - GA on October 1, 2026. See the current release notes linked under What's New above.
+Use Adobe’s [Code Assessment Skill](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/local-development-with-ai/code-assessment-skill) to review AEM Cloud Service code in your IDE. It checks for issues such as deprecated APIs, unbounded queries and missing HTTP timeouts. Review proposed changes and run your project’s tests before merging.
 
 ### Spectrum Design-System MCP Servers
 
@@ -833,16 +835,16 @@ Official local MCP servers for the design system behind all Adobe UIs - useful w
 
 #### Official Adobe Packages
 
-| Package                                                                                              | Description                                                                         | Install                                             |
-| ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------- |
-| [@adobe/aio-cli](https://www.npmjs.com/package/@adobe/aio-cli)                                       | Adobe I/O CLI - hosts App Builder, Cloud Manager, RDE, and agentic plugin workflows | `npm i -g @adobe/aio-cli`                           |
-| [@adobe/aio-cli-plugin-aem-rde](https://www.npmjs.com/package/@adobe/aio-cli-plugin-aem-rde)         | Deploy to and manage AEM Rapid Development Environments                             | `aio plugins:install @adobe/aio-cli-plugin-aem-rde` |
-| [@adobe/llm-apps-runtime](https://www.npmjs.com/package/@adobe/llm-apps-runtime)                     | Server runtime for Adobe LLM Apps action handlers                                   | `npm i @adobe/llm-apps-runtime`                     |
-| [@adobe/aem-cli](https://www.npmjs.com/package/@adobe/aem-cli)                                       | AEM/EDS CLI for local development                                                   | `npm i -g @adobe/aem-cli`                           |
-| [@adobe/aem-headless-client-js](https://www.npmjs.com/package/@adobe/aem-headless-client-js)         | AEM Headless SDK Client                                                             | `npm i @adobe/aem-headless-client-js`               |
-| [@adobe/aem-import-helper](https://www.npmjs.com/package/@adobe/aem-import-helper)                   | Helper tool for importing sites to AEM                                              | `npm i @adobe/aem-import-helper`                    |
-| [@adobe/aem-upload](https://www.npmjs.com/package/@adobe/aem-upload)                                 | AEM Assets direct binary uploading                                                  | `npm i @adobe/aem-upload`                           |
-| [@adobe/aem-spa-page-model-manager](https://www.npmjs.com/package/@adobe/aem-spa-page-model-manager) | SPA Editor page model manager                                                       | `npm i @adobe/aem-spa-page-model-manager`           |
+| Package                                                                                              | Description                                                                                 | Install                                             |
+| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| [@adobe/aio-cli](https://www.npmjs.com/package/@adobe/aio-cli)                                       | Adobe I/O CLI v12 for App Builder, Cloud Manager and RDE. Requires Node.js 20.17.0 or later | `npm i -g @adobe/aio-cli@12`                        |
+| [@adobe/aio-cli-plugin-aem-rde](https://www.npmjs.com/package/@adobe/aio-cli-plugin-aem-rde)         | Deploy to and manage AEM Rapid Development Environments                                     | `aio plugins:install @adobe/aio-cli-plugin-aem-rde` |
+| [@adobe/llm-apps-runtime](https://www.npmjs.com/package/@adobe/llm-apps-runtime)                     | Server runtime for Adobe LLM Apps action handlers                                           | `npm i @adobe/llm-apps-runtime`                     |
+| [@adobe/aem-cli](https://www.npmjs.com/package/@adobe/aem-cli)                                       | AEM/EDS CLI for local development                                                           | `npm i -g @adobe/aem-cli`                           |
+| [@adobe/aem-headless-client-js](https://www.npmjs.com/package/@adobe/aem-headless-client-js)         | AEM Headless SDK Client                                                                     | `npm i @adobe/aem-headless-client-js`               |
+| [@adobe/aem-import-helper](https://www.npmjs.com/package/@adobe/aem-import-helper)                   | Helper tool for importing sites to AEM                                                      | `npm i @adobe/aem-import-helper`                    |
+| [@adobe/aem-upload](https://www.npmjs.com/package/@adobe/aem-upload)                                 | AEM Assets direct binary uploading                                                          | `npm i @adobe/aem-upload`                           |
+| [@adobe/aem-spa-page-model-manager](https://www.npmjs.com/package/@adobe/aem-spa-page-model-manager) | SPA Editor page model manager                                                               | `npm i @adobe/aem-spa-page-model-manager`           |
 
 #### Development Tools
 
