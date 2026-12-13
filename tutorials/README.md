@@ -40,6 +40,7 @@ cat lab-1-aem-mcp-server.md
 
 ## Additional Resources
 
+- [Experience League AI recipes](../README.md#experience-league-ai-recipes) - Community workflows for AEM, Forms and Edge Delivery Services
 - [awesome-aem-ai README](../README.md) - Main resource list
 - [Adobe Experience League](https://experienceleague.adobe.com/) - Official documentation
 - [AEM Cloud Service Docs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service) - Technical documentation

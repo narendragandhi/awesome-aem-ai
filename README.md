@@ -40,7 +40,7 @@ Verification as of December 7, 2026.
 
 To connect directly from Claude to your Cloud Service tenant, use the [Adobe-hosted MCP walkthrough](tutorials/lab-1-aem-mcp-server.md#path-a-adobe-hosted-aem-mcp). It requires an Adobe ID with AEM read access and permission to add a custom connector in Claude. The setup was checked against Adobe's instructions on December 7, 2026. A tenant run is pending.
 
-See all [hands-on labs](#hands-on-labs) or browse the [bundled Claude Code skills](#aem-core-skills-this-repository).
+Explore the [Experience League AI recipes](#experience-league-ai-recipes), try the [hands-on labs](#hands-on-labs), or browse the [bundled Claude Code skills](#aem-core-skills-this-repository).
 
 ## What's New (December 2026)
 
@@ -915,6 +915,21 @@ Guidelines for successfully integrating AI into your AEM development lifecycle.
 | **Generative AI in AEM Sites** | Video tutorial on GenAI features        | [Video](https://experienceleague.adobe.com/en/docs/experience-manager-learn/cloud-service/expert-resources/cloud-5/season-3/cloud5-generative-ai-for-aem-sites) |
 | **Agent Skills Setup**         | Configure agent skills for AEM projects | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-learn/cloud-service/ai/ai-assisted-development/setup/agent-skills)                         |
 | **AI Component Development**   | Build AEM components with AI assistance | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-learn/cloud-service/ai/ai-assisted-development/use-cases/component-development)            |
+
+### Experience League AI Recipes
+
+Browse the [AI Recipe Library](https://experienceleaguecommunities.adobe.com/ai-recipe-library-224) for [workflows shared by the Adobe Experience League Community](https://experienceleaguecommunities.adobe.com/ai-recipe-library-guides-227/what-is-the-ai-recipe-library-253662). These examples come from community contributors. We checked the links on December 13, 2026. We have not run the recipes.
+
+| Area              | Recipe                                                                                                                                                                                      | What you can try                                                                                              |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| AEM Sites         | [Test authoring dialogs](https://experienceleaguecommunities.adobe.com/ai-recipe-library-224/ai-assisted-authoring-tests-for-aem-dialogs-253572)                                            | Use Claude Code and Playwright to insert a component, fill out its dialog and save it in the Touch UI editor. |
+| AEM backend       | [AEM Test Gate](https://experienceleaguecommunities.adobe.com/ai-recipe-library-224/aem-test-gate-a-claude-code-hook-skill-that-writes-runs-and-repairs-junit-tests-253768)                 | Use a Claude Code hook and skill to generate JUnit tests, run them and repair failures.                       |
+| Content migration | [Migrate content into AEM](https://experienceleaguecommunities.adobe.com/ai-recipe-library-224/ai-powered-content-migration-accelerator-non-aem-to-aem-253564)                              | Extract content from an existing site and transform it into structured content for AEM.                       |
+| AEM Forms         | [Select a letter layout](https://experienceleaguecommunities.adobe.com/ai-recipe-library-224/letter-layout-selector-for-aem-forms-interactive-communications-rules-plus-optional-ai-254013) | Choose an Interactive Communications template using layout rules and optional AI assistance.                  |
+| EDS               | [Turn a prototype into authorable blocks](https://experienceleaguecommunities.adobe.com/ai-recipe-library-224/from-ai-prototype-to-production-an-aem-edge-delivery-workflow-253180)         | Adapt an AI prototype to your design system and content model for use in Universal Editor.                    |
+| EDS               | [Check CSS design tokens](https://experienceleaguecommunities.adobe.com/ai-recipe-library-224/design-token-guardrails-for-eds-enforced-while-claude-code-writes-your-css-253632)            | Catch hard-coded style values as Claude Code writes block CSS.                                                |
+| EDS               | [Review a pull request](https://experienceleaguecommunities.adobe.com/ai-recipe-library-224/ai-assisted-pr-review-skill-for-aem-edge-delivery-services-253764)                              | Use Claude Code and the GitHub CLI to summarize a diff and flag changes for human review.                     |
+| MCP               | [Connect Workfront, AEM and CJA](https://experienceleaguecommunities.adobe.com/ai-recipe-library-224/cross-product-mcp-orchestration-one-request-across-workfront-aem-and-cja-254014)       | Route a question across Workfront, AEM and Customer Journey Analytics and combine the results.                |
 
 ### Hands-on Labs
 
