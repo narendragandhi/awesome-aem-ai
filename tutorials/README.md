@@ -9,7 +9,7 @@ This directory contains hands-on tutorials for working with AI tools in Adobe Ex
 | **Lab 1** | [Connect an MCP client to AEM](lab-1-aem-mcp-server.md) | 20-30 min | AEM Cloud Service and a supported client, or local AEM SDK, Node.js 22+, and Claude Code |
 | **Lab 2** | [Experience Production in Coworker](lab-2-experience-production-agent.md) | 25-35 min | AEM Cloud Service with CX Enterprise Coworker enabled |
 | **Lab 3** | [Claude Code skills for AEM](lab-3-claude-code-skills.md) | 30-40 min | Claude Code, AEM/EDS project |
-| **Lab 4** | [ACM MCP Server](lab-4-acm-mcp-server.md) | 30-40 min | Maven, Java 17+, AEM with ACM installed |
+| **Lab 4** | [Inspect ACM MCP metadata](lab-4-acm-mcp-server.md) (experimental) | 10-15 min | Isolated local AEM SDK with ACM and its MCP module already installed |
 
 ## Getting Started
 
@@ -19,7 +19,7 @@ This directory contains hands-on tutorials for working with AI tools in Adobe Ex
 - [ ] AEM as a Cloud Service access (or local AEM SDK)
 - [ ] Claude Code installed
 - [ ] GitHub CLI installed (for EDS skills)
-- [ ] Maven 3.9+ and Java 17+ (for Lab 4)
+- [ ] For optional Lab 4 only, a disposable local SDK with sample data, the ACM MCP module, a dedicated test account and curl
 
 ### Recommended Order
 

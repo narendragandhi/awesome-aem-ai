@@ -19,7 +19,7 @@ The AEM AI landscape moves fast — agents, MCP servers, and skills ship monthly
 - [Adobe LLM Apps](#adobe-llm-apps)
 - [Edge Delivery Services AI](#edge-delivery-services-ai)
 - [Development Tools](#development-tools)
-- [Real-World Architecture Audit](#real-world-architecture-audit)
+- [WKND Dispatcher Review](#wknd-dispatcher-review)
 - [Best Practices & AI Workflow](#best-practices--ai-workflow)
 - [Tutorials & Learning](#tutorials--learning)
 - [Community Projects](#community-projects)
@@ -44,16 +44,23 @@ See all [hands-on labs](#hands-on-labs) or browse the [bundled Claude Code skill
 
 ## What's New (December 2026)
 
-As of December 7, the current feature release is [2026.11.0](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/release-notes-current), released November 19, 2026. Adobe plans 2026.12.0 for December 10.
+Adobe released [AEM as a Cloud Service 2026.12.0](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/release-notes-current) on December 10, 2026.
+
+- The **Content Advisor browser extension** is generally available. It recommends AEM Assets content and offers Dynamic Media renditions in supported web applications.
+- In **CX Enterprise Coworker**, you can investigate publishing and replication failures. Coworker explains the likely cause and suggests next steps without changing the environment. Try asking “Why is the page I published still missing?”
+
+### November highlights
+
+[Adobe’s November release notes](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/release-notes/release-notes/2026/2026-11-0) describe the Assets, Forms and Sites updates below.
 
 - Brand Aware Metadata is generally available in AEM Assets. Teams can use their own prompts to generate metadata when assets are uploaded or reprocessed.
 - AEM Assets adds Content Advisor inside the Figma connector and Content Automation by Firefly Services. Background removal through Coworker is in beta, and AI-powered digital rights management is in Limited Availability.
 - AEM Forms authors can create and refine Interactive Communications in CX Enterprise Coworker, including creating from a brief or template and editing documents in the Interactive Communication Editor.
-
-### October and November highlights
-
 - Adobe LLM Apps left beta. Adobe's documentation now states it is available to all AEM Sites Cloud Service customers, and the beta onboarding pages are gone. It lets a brand ship actions and interactive widgets inside ChatGPT and Claude - see the Adobe LLM Apps section below.
 - CX Enterprise Coworker, where AEM's agentic capabilities run, moved into third-party AI platforms on November 4: ChatGPT (as a plugin), Claude, Databricks Genie, Gemini for business, IBM watsonx Orchestrate, and Microsoft Copilot, with Amazon Quick and Snowflake expected soon. Adobe also launched pre-built MCP connectors for Coworker (announcement linked under Official Resources below).
+
+### October highlights
+
 - The unified AEM MCP Server gained Cloud Migration capabilities in 2026.10.0 and now has full parity with the domain-specific servers. All five domain-specific endpoints are deprecated; configure the single `aem` endpoint.
 - Two developer capabilities went GA in Coworker Chat: [AEM Workflow Inspection and AEM Dispatcher Insights](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/brand-experience/development/use-cases). Ask in plain language why a workflow failed, what the Dispatcher cache hit ratio is, or why a page is still stale after publication.
 - The AEM Governance Agent added [vulnerability assessment](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/agentic-capabilities/brand-governance/use-cases): it lists known vulnerabilities across AEM instances, filterable by CVE, severity, environment, or component.
@@ -61,7 +68,7 @@ As of December 7, the current feature release is [2026.11.0](https://experiencel
 - Content Hub AI Search, Smart Collections, and AI-generated video captions for Dynamic Media with OpenAPI moved from Limited Availability to GA in 2026.10.0.
 - The [Cloud Migration Agent Skill](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/migration-journey/cloud-migration-skill/overview-cloud-migration-skill) added InputStream triage, plus two beta features: Oak index conversion and migration validation against a local SDK.
 - adobe/skills grew: new `aem-eds-personalization` and `aem-forms-edge-delivery-services` plugins, two new EDS skills (`aem-block-library`, `aem-layout-view`), and three more content-ops skills (see Claude Code Skills below).
-- The October rollout included beta programs for the Content Supply Chain Agent, CX Coworker developer troubleshooting for CDN and replication, Dynamic Media Auto Translate, and the Content Advisor browser extension.
+- October beta programs included the Content Supply Chain Agent and Dynamic Media Auto Translate.
 
 ---
 
@@ -281,7 +288,7 @@ See the Local Development with AI Tools guide linked under Official Resources ab
 | **aem-mcp-server**     | Community MCP for content, components, assets, and workflows, with stdio and HTTP transports | [npm](https://www.npmjs.com/package/aem-mcp-server) / [GitHub](https://github.com/easingthemes/aem-mcp-server) |
 | **AEM 6.5 MCP Server** | Pre-production MCP implementation for AEM 6.5                                                | [GitHub](https://github.com/indrasishbanerjee/aem-mcp-server)                                                  |
 | **aem-sites-mcp**      | Sites-specific MCP server for local AEM instance management                                  | [GitHub](https://github.com/pradeep-moolemane/aem-mcp)                                                         |
-| **acm-mcp-server**     | MCP server for AEM Content Manager (ACM) - execute Groovy scripts via AI                     | [GitHub](https://github.com/narendragandhi/acm/tree/main/mcp.server)                                           |
+| **acm-mcp-server**     | Experimental ACM integration with Groovy execution. Use only on an isolated local SDK.       | [GitHub](https://github.com/narendragandhi/acm/tree/main/mcp.server)                                           |
 
 ### Edge Delivery Services MCP Servers
 
@@ -430,8 +437,8 @@ Capabilities that do not sit under the three top-level agents:
 | **Workflow Inspection**                 | Ask Coworker which workflows are running or suspended, what is in the workflow inbox, or why a workflow failed (2026.10.0)                                                                   | GA     |
 | **Dispatcher Insights**                 | Coworker analyzes Dispatcher caching and performance, traffic and request handling, and security configuration (2026.10.0)                                                                   | GA     |
 | **Adaptive Form Authoring in Coworker** | Import PDF or XDP into an Adaptive Form, create REST API integrations, and write or edit form rules in natural language (2026.10.0)                                                          | GA     |
-| **CX Coworker for Developers**          | Troubleshooting for CDN and replication, plus code modernization guidance. Beta program is request-only: email `aem-devagent@adobe.com`                                                      | Beta   |
-| **Content Advisor Browser Extension**   | Asset recommendations surfaced inside other web applications                                                                                                                                 | Beta   |
+| **CX Coworker for Developers**          | CDN troubleshooting and code modernization guidance. Beta program is request-only: email `aem-devagent@adobe.com`                                                                            | Beta   |
+| **Content Advisor Browser Extension**   | Recommends assets and offers Dynamic Media renditions in supported web applications (2026.12.0)                                                                                              | GA     |
 | **GenAI Extension Generation**          | Accelerates extension development for Assets View (internal early adoption)                                                                                                                  | Beta   |
 
 ---
@@ -456,18 +463,18 @@ gh upskill adobe/skills --all
 
 AEM Cloud Service skills (`aem-cloud-service`):
 
-| Skill                      | Description                                                                                                                                                     |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`code-assessment`**      | Detects and fixes Cloud Service code-quality issues locally - unbounded queries, deprecated API patterns, scheduler constraints, JCR/Oak index misconfiguration |
-| **`migration`**            | Migrates legacy AEM (6.x, AMS, on-prem) to Cloud Service using BPA/CAM data - scheduler, replication, HTL lint, dialog modernization                            |
-| **`create-component`**     | Scaffolds dialogs, HTL, Sling Models, tests, and clientlibs                                                                                                     |
-| **`dispatcher`**           | Cloud config authoring, performance tuning, and security hardening                                                                                              |
-| **`aem-workflow`**         | Granite Workflow Engine design, process steps, and failure diagnosis                                                                                            |
-| **`content-distribution`** | Programmatic content publishing via the Replication API                                                                                                         |
-| **`ensure-agents-md`**     | Bootstraps `AGENTS.md` by detecting modules from `pom.xml`                                                                                                      |
-| **`aem-rde`**              | Rapid Development Environment assistance (beta)                                                                                                                 |
+| Skill                                | Description                                                                                                                                                     |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`code-assessment`**                | Detects and fixes Cloud Service code-quality issues locally - unbounded queries, deprecated API patterns, scheduler constraints, JCR/Oak index misconfiguration |
+| **`migration`**                      | Migrates legacy AEM (6.x, AMS, on-prem) to Cloud Service using BPA/CAM data - scheduler, replication, HTL lint, dialog modernization                            |
+| **`create-component`**               | Scaffolds dialogs, HTL, Sling Models, tests, and clientlibs                                                                                                     |
+| **`aem-cloud-service-dispatcher`**   | Cloud config authoring, performance tuning, and security hardening                                                                                              |
+| **`aem-workflow`**                   | Granite Workflow Engine design, process steps, and failure diagnosis                                                                                            |
+| **`content-distribution`**           | Programmatic content publishing via the Replication API                                                                                                         |
+| **`ensure-agents-md-cloud-service`** | Bootstraps `AGENTS.md` by detecting modules from `pom.xml`                                                                                                      |
+| **`aem-rde`**                        | Rapid Development Environment assistance (beta)                                                                                                                 |
 
-AEM 6.5 LTS skills (`aem-6-5-lts`): `dispatcher`, `aem-workflow`, `aem-replication`, `ensure-agents-md`, and `tuning-oak-query-indexes`.
+AEM 6.5 LTS skills (`aem-6-5-lts`): `aem-6-5-lts-dispatcher`, `aem-workflow`, `aem-replication`, `ensure-agents-md`, and `tuning-oak-query-indexes`.
 
 EDS content operations (`aem-eds-content-ops`) adds 16 content and SEO skills: `accessibility-fix`, `bulk-metadata`, `content-audit`, `content-diff`, `cwv-optimizer`, `geo-rewrite`, `heading-optimizer`, `image-seo`, `internal-linking`, `link-rot-scanner`, `optel-interpreter`, `performance-budget`, `product-page-seo`, `query-index-optimizer`, `sitemap-audit`, `structured-data`.
 
@@ -574,27 +581,27 @@ Product overview - see the GenStudio product page linked under Official Resource
 
 ### AEM Sites
 
-| Feature                            | Description                                                                                                 | Documentation                                                                                                                                                   |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Visual Content Fragments**       | Render structured content as formatted HTML experiences for visual preview before publication (GA 2026.6.0) | Release notes 2026.6.0                                                                                                                                          |
-| **AI Translation**                 | LLM-powered content translation (Azure OpenAI as provider, more LLMs planned)                               | Release notes 2026.6.0                                                                                                                                          |
-| **Generate Variations**            | AI-powered content variations for Content Fragments and EDS                                                 | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/generate-variations/generate-variations-integrated-editor) |
-| **Generative AI Overview**         | GenAI for content creation and personalization                                                              | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/generative-ai/generative-ai-in-aem)                                  |
-| **Replication AI Troubleshooting** | AI Assistant helps diagnose blocked replication queues and other replication issues (Beta)                  | Release notes 2026.7.0                                                                                                                                          |
+| Feature                         | Description                                                                                                 | Documentation                                                                                                                                                   |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Visual Content Fragments**    | Render structured content as formatted HTML experiences for visual preview before publication (GA 2026.6.0) | Release notes 2026.6.0                                                                                                                                          |
+| **AI Translation**              | LLM-powered content translation (Azure OpenAI as provider, more LLMs planned)                               | Release notes 2026.6.0                                                                                                                                          |
+| **Generate Variations**         | AI-powered content variations for Content Fragments and EDS                                                 | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/ai-in-aem/generate-variations/generate-variations-integrated-editor) |
+| **Generative AI Overview**      | GenAI for content creation and personalization                                                              | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/generative-ai/generative-ai-in-aem)                                  |
+| **Replication troubleshooting** | CX Enterprise Coworker investigates publishing failures and recommends next steps in read-only mode         | Release notes 2026.12.0                                                                                                                                         |
 
 ### AEM Assets
 
 | Feature                                  | Description                                                                                                                                                       | Documentation                                                                                                                             |
 | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | **AI Search**                            | Natural language asset search ("a family at the beach") without exact metadata matches; multilingual, typo-tolerant intent matching in Content Hub (GA 2026.10.0) | Release notes 2026.10.0                                                                                                                   |
-| **Brand Aware Metadata**                 | AI-generated custom metadata on upload or reprocessing using prompt libraries (GA in 2026.11.0)                                                                   | Current release notes above                                                                                                               |
+| **Brand Aware Metadata**                 | AI-generated custom metadata on upload or reprocessing using prompt libraries (GA in 2026.11.0)                                                                   | November release notes above                                                                                                              |
 | **AI-Generated Video Captions**          | Automatic caption generation for Dynamic Media with OpenAPI videos, with multi-caption and multi-audio track support (GA 2026.10.0)                               | Release notes 2026.10.0                                                                                                                   |
 | **Assets Onboarding Agent**              | AI-guided DAM setup for new orgs - conversational planning plus auto-created folder hierarchies, tag taxonomies, and metadata forms (Beta)                        | Release notes 2026.7.0                                                                                                                    |
 | **Generate Renditions from Content Hub** | Create channel-specific asset variants (resize, crop, compress, reformat) directly from the search bar                                                            | Release notes 2026.7.0                                                                                                                    |
 | **Smart Collections**                    | Collections that stay current automatically from defined search criteria, storing the query instead of individual assets (GA 2026.10.0)                           | Release notes 2026.10.0                                                                                                                   |
 | **C2PA Metadata**                        | Renditions carry C2PA provenance metadata for labeling GenAI content, extended to Dynamic Media (GA 2026.8.0)                                                     | Release notes 2026.8.0                                                                                                                    |
 | **Auto Translate & Auto Reflow**         | Dynamic Media templates: AI translates text across locales and adapts one template to other formats (Beta)                                                        | Release notes 2026.9.0                                                                                                                    |
-| **Content Advisor Browser Extension**    | Asset recommendations surfaced inside other web applications (Beta)                                                                                               | Release notes 2026.9.0                                                                                                                    |
+| **Content Advisor Browser Extension**    | Asset recommendations in supported web applications (GA)                                                                                                          | Release notes 2026.12.0                                                                                                                   |
 | **Smart Tags**                           | Automatic AI tagging for images and videos                                                                                                                        | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/manage/smart-tags)                      |
 | **Smart Crop**                           | AI-powered focal point detection and cropping                                                                                                                     | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-learn/assets/dynamic-media/images/smart-crop-feature-video-use)      |
 | **Dynamic Media AI**                     | Smart imaging and video optimization                                                                                                                              | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-learn/assets/dynamic-media/dynamic-media-overview-feature-video-use) |
@@ -620,14 +627,7 @@ Product overview - see the GenStudio product page linked under Official Resource
 
 ### AEM Screens
 
-| Feature                         | Description                                                                                                                     | Documentation                                                                                                                              |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Data-Driven Personalization** | Rules-based personalization for digital signage based on location, time, audience data                                          | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-screens/user-guide/aem-screens-introduction)                          |
-| **Smart Image Cropping**        | AI-powered focal point detection for screen dimensions (inherited from Assets)                                                  | See Smart Crop under Assets above                                                                                                          |
-| **Adobe Analytics Integration** | Understanding signage performance with analytics (general AEM Analytics integration pattern; no Screens-specific doc published) | [Docs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/sites/integrations/integrating-adobe-analytics) |
-| **Adobe Target A/B Testing**    | AI-assisted testing for digital signage content                                                                                 | See Adobe Analytics Integration docs above                                                                                                 |
-
-> **Note:** AEM Screens inherits AI capabilities from AEM Sites and Assets (Smart Tags, Smart Crop, etc.) for content that is published to digital signage displays.
+For digital signage, distinguish asset preparation from playback. An author can prepare images using [AEM Assets tools](#aem-assets). Check the [AEM Screens documentation](https://experienceleague.adobe.com/en/docs/experience-manager-screens/user-guide/aem-screens-introduction) for the capabilities of your channel and player. This guide has not verified native AI cropping or AI-assisted A/B testing in Screens.
 
 ### Migration & Modernization
 
@@ -864,51 +864,17 @@ mvn archetype:generate -DarchetypeGroupId=com.adobe.aem -DarchetypeArtifactId=ae
 
 ---
 
-## Real-World Architecture Audit
+## WKND Dispatcher Review
 
-To demonstrate the difference between "GenAI chat" and "Architectural Intelligence," we performed a live audit of the **AEM WKND Reference Site** Dispatcher configurations using the principles defined in this guide.
+Use the [WKND reference project](#open-source) to practice checking an AI-generated explanation of Dispatcher caching.
 
-### The Objective
+1. In a WKND checkout, record the revision with `git rev-parse HEAD` and note any local changes with `git status --short`.
+2. Open the project in your coding assistant and try this prompt.
 
-Identify security vulnerabilities in the Dispatcher filter rules that a standard chatbot would miss, but a grounded AEM agent can detect.
+   > Read the Dispatcher configuration for the WKND publish farm. Explain which files define cache invalidation and whether response headers affect expiry. Cite the file and line for each observation. List any runtime assumptions you cannot verify from the checkout. Leave the files unchanged.
 
-### Step 1: Automated Analysis
-
-We ran the `aemanalyser-maven-plugin` (integrated via the `dispatcher` skill) against the `wknd-test` project.
-
-```bash
-# Executing the audit
-mvn com.adobe.aem:aemanalyser-maven-plugin:analyse -pl dispatcher -am
-```
-
-### Step 2: Findings (Critical Vulnerability Detected)
-
-The audit identified a high-risk misconfiguration in `dispatcher/src/conf.dispatcher.d/filters/filters.any`:
-
-**Vulnerable Code:**
-
-```any
-# Rule /0201 in filters.any
-/0201 { /type "allow" /url "/home/users/*.infinity.json" }
-```
-
-**Architectural Impact:**
-
-| Dimension         | Impact                                                                                                                      |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| **Vulnerability** | The rule allows external access to user profile nodes via the `.infinity.json` selector                                     |
-| **Risk**          | An attacker can crawl `/home/users` to dump sensitive user metadata, preferences, and potentially hashed credentials or PII |
-| **Compliance**    | Violates the AEM Cloud Service Security Checklist, which mandates that `/home` should never be exposed via Dispatcher       |
-
-### Step 3: Proactive Fix
-
-A "really good" AI doesn't just report this; it provides the surgical fix:
-
-```any
-# Recommended Fix: Restrict access to specific, non-sensitive pagedata only
-/0201 { /type "deny" /url "/home/users/*" }
-/0202 { /type "allow" /url "/home/users/*.token.json" } # If specific token exchange is needed
-```
+3. Follow the cited includes yourself. Compare the explanation with [Adobe’s Dispatcher configuration reference](https://experienceleague.adobe.com/en/docs/experience-manager-dispatcher/using/configuring/dispatcher-configuration) and the bundled [caching skill](.claude/skills/aem-caching-strategy/SKILL.md).
+4. Record each conclusion alongside its source. If a conclusion depends on headers returned by a running publisher, mark it unverified until you have observed those headers locally.
 
 ---
 
@@ -918,23 +884,23 @@ Guidelines for successfully integrating AI into your AEM development lifecycle.
 
 ### Core Principles
 
-| Principle                                    | Guidance                                                                                                                                                                      |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Ground the Agent First**                   | Always ensure `AGENTS.md` is present at the root of your project so AI agents (Claude, Cursor, Copilot) understand they are working on an AEM Cloud Service Java/OSGi project |
-| **Use Specialized Skills Over General Chat** | Prefer specialized instruction sets like `create-component` or `dispatcher` over general prompts; they encode multi-step Adobe best practices and mandatory file structures   |
-| **Connect to the Runtime**                   | Use MCP servers (AEM Quickstart and Dispatcher) to give your AI "eyes" into the running environment for debugging OSGi failures and request traces in real time               |
-| **Iterative Component Creation**             | Provide a detailed dialog specification (field names, types, labels) to the `create-component` skill for a high-fidelity first draft                                          |
-| **Verify Locally Before Deployment**         | Use the `dispatcher` skill and MCP server to validate configurations against your local Docker container before committing to Cloud Manager                                   |
+| Principle                                    | Guidance                                                                                                                                                                                      |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ground the Agent First**                   | Always ensure `AGENTS.md` is present at the root of your project so AI agents (Claude, Cursor, Copilot) understand they are working on an AEM Cloud Service Java/OSGi project                 |
+| **Use Specialized Skills Over General Chat** | Prefer specialized instruction sets like `create-component` or `aem-cloud-service-dispatcher` over general prompts; they encode multi-step Adobe best practices and mandatory file structures |
+| **Connect to the Runtime**                   | Use MCP servers (AEM Quickstart and Dispatcher) to give your AI "eyes" into the running environment for debugging OSGi failures and request traces in real time                               |
+| **Iterative Component Creation**             | Provide a detailed dialog specification (field names, types, labels) to the `create-component` skill for a high-fidelity first draft                                                          |
+| **Verify Locally Before Deployment**         | Use the `aem-cloud-service-dispatcher` skill and MCP server to validate configurations against your local Docker container before committing to Cloud Manager                                 |
 
 ### Standard AI-Enhanced Workflow
 
-| Step             | Action                                                                  |
-| ---------------- | ----------------------------------------------------------------------- |
-| **1. Bootstrap** | Run `ensure-agents-md` to initialize project context                    |
-| **2. Develop**   | Use `create-component` to scaffold backend and frontend code            |
-| **3. Debug**     | Use `aem-logs` and `diagnose-osgi-bundle` via MCP to fix runtime issues |
-| **4. Harden**    | Use the `dispatcher` skill to audit security and performance            |
-| **5. Refine**    | Use `Generate Variations` in the AEM Editor to polish copy and images   |
+| Step             | Action                                                                         |
+| ---------------- | ------------------------------------------------------------------------------ |
+| **1. Bootstrap** | Run `ensure-agents-md-cloud-service` to initialize project context             |
+| **2. Develop**   | Use `create-component` to scaffold backend and frontend code                   |
+| **3. Debug**     | Use `aem-logs` and `diagnose-osgi-bundle` via MCP to fix runtime issues        |
+| **4. Harden**    | Use the `aem-cloud-service-dispatcher` skill to audit security and performance |
+| **5. Refine**    | Use `Generate Variations` in the AEM Editor to polish copy and images          |
 
 ---
 
@@ -957,7 +923,7 @@ Step-by-step tutorials for practical AI implementation in AEM.
 | **Lab 1** | [AEM MCP Server](tutorials/lab-1-aem-mcp-server.md)                           | 20-30 min | Connect to Adobe-hosted AEM MCP or a community server on a local SDK             |
 | **Lab 2** | [Experience Production Agent](tutorials/lab-2-experience-production-agent.md) | 25-35 min | Update Sites content and author Forms and Interactive Communications in Coworker |
 | **Lab 3** | [Claude Code Skills](tutorials/lab-3-claude-code-skills.md)                   | 30-40 min | Enhance AEM/EDS development with AI skills                                       |
-| **Lab 4** | [ACM MCP Server](tutorials/lab-4-acm-mcp-server.md)                           | 30-40 min | Set up ACM MCP for Groovy script execution via AI                                |
+| **Lab 4** | [ACM MCP Server](tutorials/lab-4-acm-mcp-server.md)                           | 10-15 min | Inspect local ACM server metadata (experimental, local SDK only)                 |
 
 **Quick Start:**
 
