@@ -422,7 +422,7 @@ Brand integrity and compliance enforcement. [Overview](https://experienceleague.
 | **Vulnerability Assessment** | List known vulnerabilities across AEM instances; filter by CVE, severity, environment, or component (2026.10.0) |
 | **Brand Validation**         | Check content against tone, claims, logo, typography, imagery rules                                             |
 
-**Integration:** Works with ChatGPT, Claude, and other AI systems via A2A and MCP protocols, plus the official `/experience-governance` MCP server
+**Integration:** Works with ChatGPT, Claude, and other AI systems via A2A and MCP protocols, including the unified AEM MCP Server (`aem` endpoint, which replaced the deprecated `/experience-governance` endpoint)
 
 **Availability:** AEM as a Cloud Service and Edge Delivery Services (GA via Agentic SKU); progressive rollout to AEM 6.5 LTS on Managed Services is planned
 
@@ -783,6 +783,7 @@ Official skills from the `adobe/helix-website` repository (linked under Claude C
 | **Research**      | `docs-search`                | Search AEM documentation                        |
 | **Research**      | `block-inventory`            | Track available blocks                          |
 | **Research**      | `block-collection-and-party` | Find existing blocks                            |
+| **Research**      | `authoring-analysis`         | Analyze authoring patterns                      |
 | **Import**        | `page-decomposition`         | Break pages into components                     |
 | **Import**        | `identify-page-structure`    | Detect page layout                              |
 | **Import**        | `scrape-webpage`             | Web scraping utilities                          |
@@ -875,7 +876,7 @@ Use the [WKND reference project](#open-source) to practice checking an AI-genera
 
    > Read the Dispatcher configuration for the WKND publish farm. Explain which files define cache invalidation and whether response headers affect expiry. Cite the file and line for each observation. List any runtime assumptions you cannot verify from the checkout. Leave the files unchanged.
 
-3. Follow the cited includes yourself. Compare the explanation with [Adobe’s Dispatcher configuration reference](https://experienceleague.adobe.com/en/docs/experience-manager-dispatcher/using/configuring/dispatcher-configuration) and the bundled [caching skill](.claude/skills/aem-caching-strategy/SKILL.md).
+3. Follow the cited includes yourself. Compare the explanation with [Adobe’s Dispatcher configuration reference](https://experienceleague.adobe.com/en/docs/experience-manager-dispatcher/using/configuring/dispatcher-configuration) and the bundled `aem-caching-strategy` skill (linked under Claude Code Skills above).
 4. Record each conclusion alongside its source. If a conclusion depends on headers returned by a running publisher, mark it unverified until you have observed those headers locally.
 
 ---
@@ -963,7 +964,7 @@ cd awesome-aem-ai/tutorials
 | ------------------------------------------------------------------------------- | --------------------------- | ---------------------------------------------------------------------------------------------- |
 | [ACS AEM Commons](https://github.com/Adobe-Consulting-Services/acs-aem-commons) | Community utilities for AEM | ![GitHub stars](https://img.shields.io/github/stars/Adobe-Consulting-Services/acs-aem-commons) |
 | [AEM Guides WKND](https://github.com/adobe/aem-guides-wknd)                     | Sample AEM project          | ![GitHub stars](https://img.shields.io/github/stars/adobe/aem-guides-wknd)                     |
-| [Helix Project Boilerplate](https://github.com/adobe/aem-boilerplate)           | EDS starter template        | ![GitHub stars](https://img.shields.io/github/stars/adobe/helix-project-boilerplate)           |
+| [AEM Boilerplate](https://github.com/adobe/aem-boilerplate)                     | EDS starter template        | ![GitHub stars](https://img.shields.io/github/stars/adobe/aem-boilerplate)                     |
 
 ### Community Tools
 
